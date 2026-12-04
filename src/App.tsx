@@ -136,11 +136,9 @@ const bookPages = Array.from({ length: 9 }, (_, index) => `/C${index + 1}.png`)
 
 function BookPreview() {
   const [page, setPage] = useState(0)
-  const [direction, setDirection] = useState<'next' | 'previous'>('next')
 
   const goToPage = (nextPage: number) => {
-    if (nextPage < 0 || nextPage >= bookPages.length || nextPage === page) return
-    setDirection(nextPage > page ? 'next' : 'previous')
+    if (nextPage < 0 || nextPage >= bookPages.length) return
     setPage(nextPage)
   }
 
@@ -154,20 +152,20 @@ function BookPreview() {
     }
   }
 
-  return <div className="hero-book" role="region" aria-label="Prévia do livro BRINCATÓRIO com nove páginas" tabIndex={0} onKeyDown={handleKeyDown}>
-    <div className="book-stage">
-      <div className="book-page-stack" aria-hidden="true" />
-      <div className="book-page" key={page} data-turn={direction}>
-        <img src={bookPages[page]} alt={`Página ${page + 1} de 9 do livro de atividades BRINCATÓRIO`} fetchPriority={page === 0 ? 'high' : undefined} />
+  return <div className="hero-book" role="region" aria-label="Prévia das nove páginas do BRINCATÓRIO" tabIndex={0} onKeyDown={handleKeyDown}>
+    <div className="book-viewport">
+      <div className="book-track" style={{ transform: `translateX(-${page * (100 / bookPages.length)}%)` }}>
+        {bookPages.map((src, index) => <div className="book-slide" key={src}>
+          <img src={src} alt={`Página ${index + 1} de 9 do BRINCATÓRIO`} fetchPriority={index === 0 ? 'high' : undefined} />
+        </div>)}
       </div>
-      <span className="book-spine" aria-hidden="true" />
+      <button className="book-arrow book-arrow-left" type="button" aria-label="Ver página anterior" onClick={() => goToPage(page - 1)} disabled={page === 0}>
+        <ChevronLeft aria-hidden="true" />
+      </button>
+      <button className="book-arrow book-arrow-right" type="button" aria-label="Ver próxima página" onClick={() => goToPage(page + 1)} disabled={page === bookPages.length - 1}>
+        <ChevronRight aria-hidden="true" />
+      </button>
     </div>
-    <button className="book-arrow book-arrow-left" type="button" aria-label="Ver página anterior" onClick={() => goToPage(page - 1)} disabled={page === 0}>
-      <ChevronLeft aria-hidden="true" />
-    </button>
-    <button className="book-arrow book-arrow-right" type="button" aria-label="Ver próxima página" onClick={() => goToPage(page + 1)} disabled={page === bookPages.length - 1}>
-      <ChevronRight aria-hidden="true" />
-    </button>
     <div className="book-controls">
       <span className="book-page-count">PÁGINA {page + 1} DE {bookPages.length}</span>
       <div className="book-dots" aria-label="Escolher página">
@@ -185,8 +183,8 @@ export default function App() {
       <div className="content content-hero hero-flow">
         <p className="hero-pill"><span aria-hidden="true" />BRINCATÓRIO</p>
         <h1>Seu filho larga o celular <em>sem briga</em> quando você tem a resposta certa na mão.</h1>
-        <BookPreview />
         <p className="hero-sub">30 atividades sem tela, prontas para usar hoje. Em menos de 5 minutos você já tem uma atividade no ar e a tela fora de cena, hoje mesmo.</p>
+        <BookPreview />
         <ul className="hero-bullets">
           <li><Check /><span>Escolha uma atividade pronta sem precisar inventar uma brincadeira na hora.</span></li>
           <li><Check /><span>Use o passo a passo de cada proposta para preparar e começar.</span></li>
