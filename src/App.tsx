@@ -18,6 +18,8 @@ const materials = [
 const bonuses = [
   { number: 'BÔNUS 01', title: 'Jardim num Copo', text: 'Uma proposta para observar, montar e acompanhar uma pequena experiência de cultivo em casa.', image: '/jardim-num-copo.jpg' },
   { number: 'BÔNUS 02', title: 'Show de Talentos da Família', text: 'Uma atividade para transformar a casa em palco e criar um momento divertido em família.', image: '/show-talentos.jpg' },
+  { number: 'BÔNUS 03', title: '10 Frases para Convencer Seu Filho a Largar a Tela', text: 'Frases práticas para ajudar você a conversar com seu filho e fazer a transição para momentos longe das telas.', image: '/10frase-que-funcionam.jpeg' },
+  { number: 'BÔNUS 04', title: 'Desafio dos 7 Dias Sem Tela', text: 'Um desafio de sete dias com propostas para criar novas oportunidades de brincadeira e reduzir o tempo de tela.', image: '/desafio-7dias-semtela.jpeg' },
 ]
 
 const pains = [
@@ -70,7 +72,7 @@ const faqs = [
   ['Como vou receber o material?', 'Depois da confirmação do pagamento e da liberação do acesso, você recebe as orientações para acessar os arquivos pelo Google Drive.'],
   ['O produto é físico?', 'Não. O BRINCATÓRIO é digital. Você acessa os arquivos e pode imprimir as atividades que quiser.'],
   ['Preciso imprimir tudo?', 'Não. Você escolhe o que deseja usar e pode imprimir aos poucos, conforme a rotina da família.'],
-  ['O que vem além das 30 atividades?', 'Você também recebe o Desafio dos 7 Dias Sem Tela, 10 frases para conversar sobre o celular, o Guia Comece Aqui e dois bônus: Jardim num Copo e Show de Talentos da Família.'],
+  ['O que vem além das 30 atividades?', 'Você também recebe o Desafio dos 7 Dias Sem Tela, 10 frases para conversar sobre o celular, o Guia Comece Aqui e quatro bônus: Jardim num Copo, Show de Talentos da Família, 10 Frases para Convencer Seu Filho a Largar a Tela e Desafio dos 7 Dias Sem Tela.'],
   ['O pagamento é mensal?', 'Não. O investimento é de R$ 27,00 em pagamento único, sem mensalidade.'],
   ['Tenho garantia?', 'Sim. A compra conta com garantia de 7 dias. Consulte as condições aplicáveis no checkout.'],
   ['Quando posso começar?', 'Assim que o pagamento for aprovado e o acesso liberado, você já pode abrir os materiais, escolher uma atividade e começar.'],
@@ -223,7 +225,7 @@ export default function App() {
         <ScrollRail label="Materiais reais do BRINCATÓRIO" className="gallery-rail" auto interval={2600}>
           {materials.map((item) => <figure className="gallery-card" key={item.title}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.title}</figcaption></figure>)}
         </ScrollRail>
-        <p className="gallery-note">O kit completo reúne 30 atividades, materiais de apoio, guia e dois bônus.</p>
+        <p className="gallery-note">O kit completo reúne 30 atividades, materiais de apoio, guia e quatro bônus.</p>
       </div>
     </section>
 
@@ -269,7 +271,7 @@ export default function App() {
         <SectionTitle lead="Um kit digital com atividades, materiais de apoio e bônus para colocar novas ideias em prática.">Tudo reunido para a próxima vez que você ouvir: “Mas o que eu vou fazer?”</SectionTitle>
         <div className="receive-mockup"><ProductStack /></div>
         <article className="receive-card">
-          <p className="access-badge">✦ 30 ATIVIDADES + 2 BÔNUS</p>
+          <p className="access-badge">✦ 30 ATIVIDADES + 4 BÔNUS</p>
           <h3>BRINCATÓRIO</h3>
           <p>Um conjunto de propostas para substituir o “não sei o que fazer” por uma atividade que vocês podem começar juntos.</p>
           <ul>{benefits.map((benefit) => <li key={benefit}><Check /><span>{benefit}</span></li>)}</ul>
@@ -279,7 +281,7 @@ export default function App() {
 
     <section className="section bonuses">
       <div className="content content-narrow section-flow">
-        <header className="bonus-intro"><p>ALÉM DO KIT PRINCIPAL</p><h2>Você também recebe dois bônus.</h2></header>
+        <header className="bonus-intro"><p>ALÉM DO KIT PRINCIPAL</p><h2>Você também recebe quatro bônus.</h2></header>
         <div className="bonus-grid">{bonuses.map((bonus) => <article className="bonus-card" key={bonus.title}>
           <img src={bonus.image} alt={'Capa real do bônus ' + bonus.title} loading="lazy" />
           <div><p className="bonus-num">{bonus.number}</p><h3>{bonus.title}</h3><p>{bonus.text}</p></div>
@@ -295,7 +297,7 @@ export default function App() {
           <ul>{included.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
         </div>
         <article className="plan-card" id="comprar">
-          <p className="plan-badge">30 ATIVIDADES + 2 BÔNUS</p>
+          <p className="plan-badge">30 ATIVIDADES + 4 BÔNUS</p>
           <p className="plan-kicker">KIT DIGITAL COMPLETO</p>
           <h3>BRINCATÓRIO</h3>
           <div className="plan-mockup"><ProductStack compact /></div>
