@@ -1,97 +1,324 @@
-import { useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, Check, ChevronDown, Download, LockKeyhole, Menu, Printer, ShieldCheck, Sparkles, Zap, X } from 'lucide-react'
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  ArrowDown, ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight,
+  Heart, Lightbulb, LockKeyhole, Printer, ShieldCheck, Sparkles
+} from 'lucide-react'
 
 const checkoutUrl = 'https://pay.cakto.com.br/wcys8zr_1365256'
-const activities = [
-  { n: '01', title: '30 Atividades Completas', kind: 'KIT PRINCIPAL', color: 'coral', image: '/kit-principal.png', alt: 'Kit principal com 30 atividades' },
-  { n: '02', title: 'Desafio dos 7 Dias Sem Tela', kind: 'DESAFIO', color: 'blue', image: '/desafio-7-dias.jpg', alt: 'Desafio dos 7 Dias Sem Tela' },
-  { n: '03', title: '10 Frases para Convencer Seu Filho', kind: 'MATERIAL DE APOIO', color: 'yellow', image: '/frases.jpg', alt: '10 frases para convencer seu filho a largar a tela' },
-  { n: '04', title: 'Jardim num Copo', kind: 'BÔNUS 01', color: 'green', image: '/jardim-num-copo.jpg', alt: 'Material Jardim num Copo' },
-  { n: '05', title: 'Show de Talentos da Família', kind: 'BÔNUS 02', color: 'purple', image: '/show-talentos.jpg', alt: 'Material Show de Talentos da Família' },
-  { n: '06', title: 'Guia Comece Aqui', kind: 'GUIA DE ORIENTAÇÃO', color: 'pink', image: '/guia-comece-aqui.jpg', alt: 'Guia Comece Aqui' },
+
+const materials = [
+  { title: 'Kit principal', image: '/kit-principal.png', alt: 'Capa real do kit principal com 30 atividades' },
+  { title: 'Desafio dos 7 dias', image: '/desafio-7-dias.jpg', alt: 'Material real do Desafio dos 7 Dias Sem Tela' },
+  { title: '10 frases para conversar', image: '/frases.jpg', alt: 'Material real com 10 frases para conversar sobre o celular' },
+  { title: 'Jardim num Copo', image: '/jardim-num-copo.jpg', alt: 'Capa real do bônus Jardim num Copo' },
+  { title: 'Show de Talentos', image: '/show-talentos.jpg', alt: 'Capa real do bônus Show de Talentos da Família' },
+  { title: 'Guia Comece Aqui', image: '/guia-comece-aqui.jpg', alt: 'Capa real do Guia Comece Aqui' },
 ]
+
+const bonuses = [
+  { number: 'BÔNUS 01', title: 'Jardim num Copo', text: 'Uma proposta para observar, montar e acompanhar uma pequena experiência de cultivo em casa.', image: '/jardim-num-copo.jpg' },
+  { number: 'BÔNUS 02', title: 'Show de Talentos da Família', text: 'Uma atividade para transformar a casa em palco e criar um momento divertido em família.', image: '/show-talentos.jpg' },
+]
+
+const pains = [
+  '“O que eu vou fazer então?”',
+  'A tela volta depois da birra',
+  'Falta uma ideia na hora',
+  'Atividades que não engajam',
+  'Férias e dias de chuva',
+  'Cansaço de inventar tudo',
+]
+
+const mechanism = [
+  ['Abra o guia', 'Acesse os materiais digitais e veja as orientações para começar.'],
+  ['Escolha uma atividade', 'Encontre uma proposta que combine com o tempo e o momento da família.'],
+  ['Separe o que precisa', 'Confira os materiais indicados e prepare a brincadeira.'],
+  ['Comece a brincar', 'Siga o passo a passo e deixe a atividade acontecer longe da tela.'],
+]
+
+const audiences = [
+  ['Quando seu filho pede o celular', 'Tenha uma atividade para oferecer no lugar de simplesmente dizer “não”.'],
+  ['Quando você não sabe o que propor', 'Escolha uma ideia pronta sem precisar inventar uma brincadeira do zero.'],
+  ['Nos dias de chuva ou em casa', 'Encontre opções para ocupar um momento dentro de casa.'],
+  ['Nos fins de semana e nas férias', 'Tenha propostas diferentes para variar a rotina da família.'],
+  ['Quando quer fazer algo junto', 'Use as atividades como ponto de partida para criar e brincar em família.'],
+  ['Quando prefere imprimir', 'Escolha o material, imprima o que quiser e use no ritmo de vocês.'],
+]
+
+const benefits = [
+  '30 atividades completas com orientações passo a passo.',
+  'Ideias sem tela para diferentes momentos da rotina.',
+  'Um ponto de partida pronto quando faltar inspiração.',
+  'Atividades que podem ser escolhidas conforme o momento.',
+  'Materiais digitais para consultar e imprimir.',
+  'Desafio dos 7 Dias Sem Tela depois do jantar.',
+  '10 frases para ajudar na conversa sobre o celular.',
+  'Guia Comece Aqui e dois bônus para ampliar as brincadeiras.',
+]
+
+const included = [
+  'Kit principal: 30 atividades completas com passo a passo',
+  'Desafio dos 7 Dias Sem Tela depois do jantar',
+  '10 Frases para Convencer Seu Filho a Largar a Tela',
+  'Bônus 01: Jardim num Copo',
+  'Bônus 02: Show de Talentos da Família',
+  'Guia Comece Aqui: orientações para começar',
+]
+
 const faqs = [
-  ['O que é o BRINCATÓRIO?', 'É um kit digital com 30 atividades sem tela, pensado para transformar momentos do dia a dia em oportunidades de diversão, criatividade e conexão em família.'],
-  ['Como vou receber o material?', 'Após a confirmação do pagamento e a liberação do acesso, você receberá as orientações para acessar os arquivos digitais pelo Google Drive.'],
-  ['O produto é físico?', 'Não. O BRINCATÓRIO é 100% digital. Você acessa os arquivos e pode imprimir as atividades que quiser.'],
-  ['Preciso imprimir todas as atividades?', 'Não! Você escolhe o que faz sentido para cada momento. Pode imprimir aos poucos, conforme a vontade e a rotina da família.'],
-  ['Posso imprimir novamente?', 'Sim. Você pode guardar os arquivos e imprimir novamente para uso da sua família, respeitando os termos de uso do material.'],
-  ['O pagamento é único?', 'Sim. O investimento é de R$ 27,00, pago uma única vez.'],
-  ['E se eu não gostar?', 'Você conta com garantia de 7 dias, conforme as condições aplicáveis à compra.'],
-  ['Quando posso começar?', 'Assim que o pagamento for aprovado e o acesso for liberado, você já poderá abrir os materiais e escolher a primeira atividade.'],
+  ['O que é o BRINCATÓRIO?', 'É um kit digital com 30 atividades sem tela, com orientações para ajudar você a escolher uma proposta e começar a brincar em família.'],
+  ['Como vou receber o material?', 'Depois da confirmação do pagamento e da liberação do acesso, você recebe as orientações para acessar os arquivos pelo Google Drive.'],
+  ['O produto é físico?', 'Não. O BRINCATÓRIO é digital. Você acessa os arquivos e pode imprimir as atividades que quiser.'],
+  ['Preciso imprimir tudo?', 'Não. Você escolhe o que deseja usar e pode imprimir aos poucos, conforme a rotina da família.'],
+  ['O que vem além das 30 atividades?', 'Você também recebe o Desafio dos 7 Dias Sem Tela, 10 frases para conversar sobre o celular, o Guia Comece Aqui e dois bônus: Jardim num Copo e Show de Talentos da Família.'],
+  ['O pagamento é mensal?', 'Não. O investimento é de R$ 27,00 em pagamento único, sem mensalidade.'],
+  ['Tenho garantia?', 'Sim. A compra conta com garantia de 7 dias. Consulte as condições aplicáveis no checkout.'],
+  ['Quando posso começar?', 'Assim que o pagamento for aprovado e o acesso liberado, você já pode abrir os materiais, escolher uma atividade e começar.'],
 ]
+
+function CTA({ label = 'QUERO CONHECER O KIT COMPLETO', href = '#oferta' }: { label?: string; href?: string }) {
+  return <a className="btn" href={href}>{label}<ArrowRight size={18} aria-hidden="true" /></a>
+}
+
+function SectionTitle({ children, lead }: { children: ReactNode; lead?: string }) {
+  return <header className="section-title"><h2>{children}</h2>{lead && <p>{lead}</p>}</header>
+}
+
+function ScrollRail({ children, label, className = '', auto = false, interval = 2800 }: {
+  children: ReactNode; label: string; className?: string; auto?: boolean; interval?: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const paused = useRef(false)
+  const items = Children.toArray(children)
+  const rendered = auto
+    ? [...items, ...items.map((child, index) => isValidElement(child) ? cloneElement(child, { key: 'loop-' + index, 'aria-hidden': true } as any) : child)]
+    : items
+
+  useEffect(() => {
+    const rail = ref.current
+    if (!auto || !rail) return
+    const timer = window.setInterval(() => {
+      if (paused.current || document.hidden) return
+      const first = rail.children[0] as HTMLElement | undefined
+      const second = rail.children[1] as HTMLElement | undefined
+      if (!first || !second) return
+      const step = second.offsetLeft - first.offsetLeft
+      const loopWidth = rail.scrollWidth / 2
+      if (rail.scrollLeft + rail.clientWidth >= loopWidth - step) rail.scrollLeft = Math.max(0, rail.scrollLeft - loopWidth)
+      rail.scrollBy({ left: step, behavior: 'smooth' })
+    }, interval)
+    return () => window.clearInterval(timer)
+  }, [auto, interval, items.length])
+
+  const pause = () => { paused.current = true }
+  const resume = () => { paused.current = false }
+
+  return <div className={'rail-stage ' + className}>
+    <button className="rail-arrow rail-arrow-left" type="button" aria-label={'Ver itens anteriores: ' + label} onClick={() => { if (ref.current) ref.current.scrollBy({ left: -ref.current.clientWidth * .8, behavior: 'smooth' }); }}><ChevronLeft /></button>
+    <div className={'rail' + (auto ? ' rail-loop' : '')} ref={ref} tabIndex={0} role="group" aria-label={label}
+      onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume} onPointerDown={pause} onPointerUp={resume}>
+      {rendered}
+    </div>
+    <button className="rail-arrow rail-arrow-right" type="button" aria-label={'Ver próximos itens: ' + label} onClick={() => { if (ref.current) ref.current.scrollBy({ left: ref.current.clientWidth * .8, behavior: 'smooth' }); }}><ChevronRight /></button>
+  </div>
+}
+
+function ProductStack({ compact = false }: { compact?: boolean }) {
+  const covers = ['/kit-principal.png', '/desafio-7-dias.jpg', '/frases.jpg', '/jardim-num-copo.jpg', '/show-talentos.jpg', '/guia-comece-aqui.jpg']
+  return <div className={'product-stack' + (compact ? ' product-stack-compact' : '')} aria-label="Composição com as capas reais dos materiais do BRINCATÓRIO">
+    {covers.map((src, index) => <img key={src} className={'stack-cover stack-cover-' + index} src={src} alt="" aria-hidden="true" loading="lazy" />)}
+    <span className="stack-count"><strong>30</strong><small>ATIVIDADES<br/>SEM TELA</small></span>
+  </div>
+}
+
 export default function App() {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const dragRef = useRef<{ startX: number; startScroll: number; active: boolean }>({ startX: 0, startScroll: 0, active: false })
-  const handleCarouselPointerDown = (event: React.PointerEvent<HTMLDivElement>) => { dragRef.current = { startX: event.clientX, startScroll: event.currentTarget.scrollLeft, active: true }; event.currentTarget.setPointerCapture(event.pointerId) }
-  const handleCarouselPointerMove = (event: React.PointerEvent<HTMLDivElement>) => { if (dragRef.current.active) event.currentTarget.scrollLeft = dragRef.current.startScroll - (event.clientX - dragRef.current.startX) }
-  const stopCarouselDrag = () => { dragRef.current.active = false }
-  const goTo = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenuOpen(false) }
+
   return <main>
-    <div className="top-note"><Sparkles size={15}/> MAIS BRINCADEIRAS, MENOS TEMPO NAS TELAS <Sparkles size={15}/></div>
-    <header className="site-header">
-      <a className="brand" href="#inicio"><span className="brand-mark">B<span>!</span></span><span>BRINCA<span>TÓRIO</span></span></a>
-      <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? <X/> : <Menu/>}</button>
-      <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-        <button onClick={() => goTo('como-funciona')}>Como funciona</button><button onClick={() => goTo('atividades')}>O que vem no kit</button><button onClick={() => goTo('duvidas')}>Dúvidas</button><button className="nav-cta" onClick={() => goTo('oferta')}>Quero conhecer <ArrowRight size={16}/></button>
-      </nav>
-    </header>
-    <section className="hero section-wrap" id="inicio">
-      <div className="hero-copy">
-        <h1>Seu filho larga o celular <span>sem briga</span> quando você tem a resposta certa na mão.</h1>
-        <p className="hero-lead">30 atividades sem tela, prontas para usar hoje. Em menos de 5 minutos você já tem uma atividade no ar e a tela fora de cena — hoje mesmo.</p>
-        <p className="hero-prompt">Você abre, escolhe uma e começa agora.</p>
-        <button className="button button-primary hero-button" onClick={() => goTo('atividades')}>Quero ver as atividades <ArrowDown size={18}/></button>
-        <div className="hero-assurance"><LockKeyhole size={16}/> Compra segura <i/><Zap size={16}/> Acesso imediato <i/><ShieldCheck size={16}/> Garantia 7 dias</div>
+    <section className="hero" id="inicio">
+      <div className="content content-hero hero-flow">
+        <p className="hero-pill"><span aria-hidden="true" />BRINCATÓRIO</p>
+        <h1>Seu filho larga o celular <em>sem briga</em> quando você tem a resposta certa na mão.</h1>
+        <div className="hero-media"><img src="/Mockup%20hero%20-%202.png" alt="Mockup real do BRINCATÓRIO com os materiais digitais do kit" fetchPriority="high" /></div>
+        <p className="hero-sub">30 atividades sem tela, prontas para usar hoje. Em menos de 5 minutos você já tem uma atividade no ar e a tela fora de cena, hoje mesmo.</p>
+        <ul className="hero-bullets">
+          <li><Check /><span>Escolha uma atividade pronta sem precisar inventar uma brincadeira na hora.</span></li>
+          <li><Check /><span>Use o passo a passo de cada proposta para preparar e começar.</span></li>
+          <li><Check /><span>Tenha alternativas para oferecer quando seu filho pedir o celular.</span></li>
+        </ul>
+        <CTA label="QUERO VER AS ATIVIDADES" href="#previas" />
+        <div className="hero-trust"><span><LockKeyhole />Compra segura</span><i /><span><Sparkles />Acesso imediato</span><i /><span><ShieldCheck />Garantia 7 dias</span></div>
+        <p className="hero-amplitude">30 atividades sem tela + desafio de 7 dias + 2 bônus + guia de orientação.</p>
       </div>
-      <div className="hero-art" aria-label="Mockup do kit BRINCATÓRIO"><img className="hero-mockup-image" src="/Mockup%20hero%20-%202.png" alt="Mockup dos materiais do BRINCATÓRIO"/></div>
     </section>
-    <section className="ticker"><div className="ticker-track"><span>✳ MENOS TELAS</span><span>✳ MAIS IMAGINAÇÃO</span><span>✳ TEMPO DE QUALIDADE</span><span>✳ DIVERSÃO EM FAMÍLIA</span><span>✳ MENOS TELAS</span><span>✳ MAIS IMAGINAÇÃO</span><span>✳ TEMPO DE QUALIDADE</span><span>✳ DIVERSÃO EM FAMÍLIA</span></div></section>
-    <section className="intro-section section-wrap" id="como-funciona">
-      <div className="section-kicker">A INFÂNCIA ACONTECE AGORA</div><h2>Não precisa de muito.<br/><span>Só precisa começar.</span></h2>
-      <p>Você não precisa inventar uma brincadeira nova todo dia. O BRINCATÓRIO reúne ideias simples e guiadas para ajudar a transformar aquele “não tenho o que fazer” em um convite para explorar, imaginar e brincar.</p>
-      <div className="three-benefits"><article><div className="benefit-icon coral-bg">🧡</div><h3>Escolha uma ideia</h3><p>Encontre uma atividade que combine com o momento de vocês.</p></article><article><div className="benefit-icon yellow-bg">✂️</div><h3>Prepare rapidinho</h3><p>Separe os materiais indicados e siga as orientações simples.</p></article><article><div className="benefit-icon green-bg">🎉</div><h3>Divirtam-se juntos</h3><p>Deixe a curiosidade guiar e aproveite o tempo em família.</p></article></div>
+
+    <section className="section pain">
+      <div className="content content-narrow section-flow">
+        <SectionTitle>Oferecer uma brincadeira <em>não precisa ser uma luta diária.</em></SectionTitle>
+        <div className="ornament" aria-hidden="true" />
+        <div className="pain-grid">{pains.map((pain, index) => <div className="pain-chip" key={pain}><span>0{index + 1}</span>{pain}</div>)}</div>
+        <p className="bridge">Quem quer tirar a tela de cena precisa ter uma brincadeira pronta para colocar em prática.</p>
+      </div>
     </section>
-<section className="activities-section" id="atividades"><div className="section-wrap">
-      <div className="activities-heading"><div><div className="section-kicker">UM GOSTINHO DO QUE VEM AÍ</div><h2>Ideias que viram<br/><span>momentos especiais.</span></h2></div><p>Um universo de propostas para estimular a criatividade, a observação e a interação — com leveza e diversão.</p></div>
-      <div className="activity-carousel" ref={carouselRef} onPointerDown={handleCarouselPointerDown} onPointerMove={handleCarouselPointerMove} onPointerUp={stopCarouselDrag} onPointerCancel={stopCarouselDrag}><div className="activity-track">{[...activities, ...activities].map((item, index) => <article className={'activity-card ' + item.color} key={item.n + '-' + index}><div className="activity-image"><img src={item.image} alt={item.alt} loading="lazy"/></div></article>)}</div></div>
-      <div className="activity-note"><Sparkles size={17}/> Estas são apenas algumas ideias para você conhecer a proposta. O kit completo reúne 30 atividades.</div>
-    </div></section>
-    <section className="connection-section section-wrap"><div className="connection-art"><img className="connection-photo" src="/Ma%CC%83e%20e%20filho%20fazendo%20atividade%20do%20Brincato%CC%81rio.png" alt="Mãe e filho fazendo uma atividade criativa do BRINCATÓRIO" loading="lazy"/></div><div className="connection-copy"><div className="section-kicker">MAIS DO QUE PASSAR O TEMPO</div><h2>O melhor presente<br/>é a sua <span>presença.</span></h2><p>Entre uma tarefa e outra, existe espaço para uma pausa, uma risada e uma descoberta. As atividades são um ponto de partida para criar esses momentos — sem complicar a rotina.</p><div className="connection-quote">“A brincadeira começa com uma ideia. A lembrança fica para sempre.”</div></div></section>
-    <section className="pain-section"><div className="section-wrap pain-wrap"><div className="section-kicker">VOCÊ NÃO ESTÁ SOZINHA NESSA</div><h2>Você já passou por <span>isso?</span></h2><p className="pain-intro">Você tira o celular e ouve: <strong>“Mas o que eu vou fazer então?”</strong></p><div className="pain-list">
-      <article><span>😰</span><p><strong>Birra toda vez que tira a tela</strong> — e você acaba devolvendo por cansaço.</p></article>
-      <article><span>😔</span><p><strong>A culpa de entregar o celular bate todo dia</strong>, mas você não sabe o que oferecer no lugar.</p></article>
-      <article><span>🤯</span><p><strong>Você até tenta atividades</strong>, mas a criança perde o interesse em 5 minutos e volta para a tela.</p></article>
-      <article><span>😩</span><p><strong>Dias de chuva, férias e fins de semana</strong> viram um campo de batalha em casa.</p></article>
-    </div><div className="pain-conclusion"><p><strong>A culpa não é sua.</strong> Ninguém ensina as mães a terem uma alternativa pronta na hora da crise.</p><b>O BRINCATÓRIO resolve isso.</b></div></div></section>
-    <section className="testimonials-section">
-      <div className="section-wrap testimonials-wrap">
-        <div className="section-kicker">EXPERIÊNCIAS REAIS</div>
-        <h2>Quem conhece o BRINCATÓRIO, <span>compartilha.</span></h2>
-        <p className="testimonials-lead">Veja algumas mensagens de quem já descobriu novas possibilidades de brincar em família.</p>
-        <div className="testimonials-grid">
-          <figure className="testimonial-card"><img src="/conversa-3.png" alt="Depoimento de cliente sobre o BRINCATÓRIO" loading="lazy"/></figure>
-          <figure className="testimonial-card"><img src="/direct-2.png" alt="Mensagem de cliente sobre o BRINCATÓRIO" loading="lazy"/></figure>
-          <figure className="testimonial-card"><img src="/conversa-1.png" alt="Relato de cliente sobre o BRINCATÓRIO" loading="lazy"/></figure>
+
+    <section className="section section-tint gallery" id="previas">
+      <div className="content content-wide section-flow">
+        <SectionTitle lead="Veja as capas e os materiais reais que fazem parte do kit.">Antes de conhecer o método, veja o que chega para você.</SectionTitle>
+        <ScrollRail label="Materiais reais do BRINCATÓRIO" className="gallery-rail" auto interval={2600}>
+          {materials.map((item) => <figure className="gallery-card" key={item.title}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.title}</figcaption></figure>)}
+        </ScrollRail>
+        <p className="gallery-note">O kit completo reúne 30 atividades, materiais de apoio, guia e dois bônus.</p>
+      </div>
+    </section>
+
+    <section className="section mechanism">
+      <div className="content content-medium section-flow">
+        <SectionTitle lead="Uma sequência simples para sair da dúvida e chegar à brincadeira.">Uma atividade pronta para cada momento em que falta uma ideia.</SectionTitle>
+        <div className="mechanism-grid">
+          {mechanism.map(([title, text], index) => {
+            const icons = [BookOpen, Lightbulb, Printer, Sparkles]
+            const Icon = icons[index]
+            return <article key={title}><span className="mechanism-number">0{index + 1}</span><span className="mechanism-icon"><Icon /></span><h3>{title}</h3><p>{text}</p></article>
+          })}
+        </div>
+        <p className="mechanism-close">Você não precisa inventar a próxima brincadeira. Escolha uma proposta e comece.</p>
+        <CTA label="QUERO VER O KIT COMPLETO" />
+      </div>
+    </section>
+
+    <section className="section mid-pitch">
+      <div className="content content-medium mid-pitch-grid">
+        <div className="mid-pitch-photo">
+          <img src="/Ma%CC%83e%20e%20filho%20fazendo%20atividade%20do%20Brincato%CC%81rio.png" alt="Mãe e filho realizando uma atividade do BRINCATÓRIO" loading="lazy" />
+          <div className="mid-pitch-cover"><img src="/kit-principal.png" alt="Capa real do kit principal" loading="lazy" /></div>
+        </div>
+        <div className="mid-pitch-copy">
+          <p className="eyebrow">QUANDO A TELA SAI DE CENA</p>
+          <h2>Você já tem uma ideia para colocar no lugar.</h2>
+          <p>O BRINCATÓRIO reúne atividades com orientações para você escolher uma proposta, separar o que precisa e começar a brincar com seu filho.</p>
+          <CTA label="QUERO CONHECER A OFERTA" />
         </div>
       </div>
     </section>
-    <section className="offer-section" id="oferta"><div className="section-wrap offer-wrap"><div className="offer-copy"><img className="offer-family-photo" src="/Ma%CC%83e%20e%20filha%20em%20atividade%20criativa.png" alt="Mãe e filha em atividade criativa com o BRINCATÓRIO" loading="lazy"/><div className="section-kicker">TUDO O QUE VOCÊ VAI RECEBER</div><h2>Um kit completo para<br/><span>brincar mais em família.</span></h2><p>Ao garantir o BRINCATÓRIO, você recebe todos estes materiais digitais para acessar e aproveitar no seu ritmo:</p></div>
-      <div className="price-card"><div className="price-tag"><Sparkles size={15}/> KIT DIGITAL COMPLETO</div><div className="price-title">BRINCATÓRIO</div><div className="price-includes">
-          <div><Check size={15}/><span><b>Kit Principal:</b> 30 atividades completas com passo a passo</span></div>
-          <div><Check size={15}/><span>Desafio dos 7 Dias Sem Tela depois do jantar</span></div>
-          <div><Check size={15}/><span>10 Frases para Convencer Seu Filho a Largar a Tela</span></div>
-          <div><Check size={15}/><span><b>Bônus 01</b> — Jardim num Copo</span></div>
-          <div><Check size={15}/><span><b>Bônus 02</b> — Show de Talentos da Família</span></div>
-          <div><Check size={15}/><span><b>Guia Comece Aqui:</b> orientações para começar</span></div>
-        </div><div className="price-old-label">INVESTIMENTO ÚNICO</div><div className="price"><small>R$</small>27<span>,00</span></div><div className="price-payment">Pagamento único. Sem mensalidade.</div><a id="comprar" className="button button-primary price-button" href={checkoutUrl} target="_blank" rel="noreferrer" onClick={() => { (window as Window & { fbq?: (...args: unknown[]) => void }).fbq?.('track', 'InitiateCheckout', { content_name: 'BRINCATÓRIO', content_ids: ['brincatorio-kit'], content_type: 'product', value: 27.00, currency: 'BRL' }) }}>QUERO MEU BRINCATÓRIO <ArrowRight size={18}/></a><div className="secure-points"><span><LockKeyhole/> Compra protegida</span><span><Download/> Acesso digital após aprovação</span><span><ShieldCheck/> Garantia de 7 dias</span></div></div>
-    </div></section>
-    <section className="delivery-section section-wrap"><div className="delivery-icon"><Printer size={30}/></div><div><div className="section-kicker">SIMPLES ASSIM</div><h2>Do digital para a<br/><span>brincadeira de verdade.</span></h2><p>Após a confirmação do pagamento e a liberação do acesso, você recebe as orientações para acessar os arquivos pelo Google Drive. Escolha o que deseja usar, imprima quando quiser e comece a brincar.</p></div><div className="delivery-steps"><div><span>01</span><b>Faça sua compra</b><small>Pagamento único e protegido.</small></div><div><span>02</span><b>Receba o acesso</b><small>Orientações após a aprovação.</small></div><div><span>03</span><b>Escolha e imprima</b><small>Use as atividades no seu ritmo.</small></div></div></section>
-    <section className="guarantee-section"><div className="guarantee-seal"><ShieldCheck size={38}/><span>7 DIAS</span><small>DE GARANTIA</small></div><div><div className="section-kicker">SUA COMPRA COM TRANQUILIDADE</div><h2>Você tem 7 dias<br/><span>de garantia.</span></h2><p>Você pode conhecer o material com tranquilidade. A compra conta com garantia de 7 dias, conforme as condições aplicáveis.</p></div></section>
-    <section className="faq-section section-wrap" id="duvidas"><div className="section-kicker">AINDA TEM DÚVIDAS?</div><h2>Perguntas <span>frequentes.</span></h2><div className="faq-list">{faqs.map(([q,a],i) => <article className={openFaq===i?'faq-item faq-active':'faq-item'} key={q}><button onClick={() => setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={19}/></button>{openFaq===i && <p>{a}</p>}</article>)}</div></section>
-    <section className="final-cta"><div className="final-spark">✳</div><h2>Sua criança merece brincar de verdade.<br/><span>E você merece uma tarde sem culpa.</span></h2><p className="final-cta-lead">Junte-se às mães que já têm a resposta certa na mão — sem briga, sem tela, sem culpa.</p><a className="button button-dark" href="#comprar">Quero o BRINCATÓRIO agora — R$27 <ArrowRight size={18}/></a></section>
-    <footer className="site-footer"><a className="brand footer-brand" href="#inicio"><span className="brand-mark">B<span>!</span></span><span>BRINCA<span>TÓRIO</span></span></a><p>Brincar junto é criar lembranças.</p><div className="footer-legal">Produto digital. Acesso disponibilizado após confirmação do pagamento e liberação pela plataforma de entrega.</div><small>© {new Date().getFullYear()} BRINCATÓRIO. Todos os direitos reservados.</small></footer>
+
+    <section className="section audiences">
+      <div className="content content-medium section-flow">
+        <SectionTitle lead="As propostas podem entrar em diferentes momentos da rotina da família.">O BRINCATÓRIO faz sentido para você que…</SectionTitle>
+        <div className="audience-grid">{audiences.map(([title, text]) => <article key={title}><span><Check /></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
+      </div>
+    </section>
+
+    <section className="section section-tint receive">
+      <div className="content content-narrow section-flow">
+        <SectionTitle lead="Um kit digital com atividades, materiais de apoio e bônus para colocar novas ideias em prática.">Tudo reunido para a próxima vez que você ouvir: “Mas o que eu vou fazer?”</SectionTitle>
+        <div className="receive-mockup"><ProductStack /></div>
+        <article className="receive-card">
+          <p className="access-badge">✦ 30 ATIVIDADES + 2 BÔNUS</p>
+          <h3>BRINCATÓRIO</h3>
+          <p>Um conjunto de propostas para substituir o “não sei o que fazer” por uma atividade que vocês podem começar juntos.</p>
+          <ul>{benefits.map((benefit) => <li key={benefit}><Check /><span>{benefit}</span></li>)}</ul>
+        </article>
+      </div>
+    </section>
+
+    <section className="section bonuses">
+      <div className="content content-narrow section-flow">
+        <header className="bonus-intro"><p>ALÉM DO KIT PRINCIPAL</p><h2>Você também recebe dois bônus.</h2></header>
+        <div className="bonus-grid">{bonuses.map((bonus) => <article className="bonus-card" key={bonus.title}>
+          <img src={bonus.image} alt={'Capa real do bônus ' + bonus.title} loading="lazy" />
+          <div><p className="bonus-num">{bonus.number}</p><h3>{bonus.title}</h3><p>{bonus.text}</p></div>
+        </article>)}</div>
+      </div>
+    </section>
+
+    <section className="section offer" id="oferta">
+      <div className="content content-narrow section-flow">
+        <SectionTitle lead="Um único pagamento para acessar o kit digital completo.">Tudo o que será liberado para você hoje.</SectionTitle>
+        <div className="value-stack">
+          <p>O QUE ESTÁ INCLUÍDO</p>
+          <ul>{included.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
+        </div>
+        <article className="plan-card" id="comprar">
+          <p className="plan-badge">30 ATIVIDADES + 2 BÔNUS</p>
+          <p className="plan-kicker">KIT DIGITAL COMPLETO</p>
+          <h3>BRINCATÓRIO</h3>
+          <div className="plan-mockup"><ProductStack compact /></div>
+          <ul className="plan-includes">{included.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
+          <div className="price"><small>Pagamento único</small><strong>R$ 27,00</strong><span>Sem mensalidade.</span></div>
+          <a className="btn" href={checkoutUrl} target="_blank" rel="noreferrer"
+            onClick={() => { (window as Window & { fbq?: (...args: unknown[]) => void }).fbq?.('track', 'InitiateCheckout', { content_name: 'BRINCATÓRIO', content_ids: ['brincatorio-kit'], content_type: 'product', value: 27.00, currency: 'BRL' }) }}>
+            QUERO O BRINCATÓRIO AGORA <ArrowRight size={18} aria-hidden="true" />
+          </a>
+          <div className="payment-trust"><span><LockKeyhole />Compra segura</span><span><ShieldCheck />Garantia de 7 dias</span><span><ArrowDown />Acesso após aprovação</span></div>
+        </article>
+        <p className="offer-close">Acesso digital pelo Google Drive após a confirmação do pagamento e liberação.</p>
+      </div>
+    </section>
+
+    <section className="section testimonials">
+      <div className="content content-wide section-flow">
+        <SectionTitle lead="Mensagens reais compartilhadas por clientes do BRINCATÓRIO.">Experiências de quem já recebeu o material.</SectionTitle>
+        <ScrollRail label="Depoimentos reais de clientes" className="testimonial-rail" auto interval={3400}>
+          <figure className="testimonial-card"><img src="/conversa-3.png" alt="Captura de depoimento enviada por cliente" loading="lazy" /></figure>
+          <figure className="testimonial-card"><img src="/direct-2.png" alt="Captura de mensagem enviada por cliente" loading="lazy" /></figure>
+          <figure className="testimonial-card"><img src="/conversa-1.png" alt="Captura de relato enviado por cliente" loading="lazy" /></figure>
+        </ScrollRail>
+      </div>
+    </section>
+
+    <section className="section purchase-safety">
+      <div className="content content-medium safety-layout">
+        <article className="guarantee-card"><ShieldCheck /><p className="eyebrow">COMPRA COM TRANQUILIDADE</p><h2>7 dias de garantia.</h2><p>Você conta com 7 dias de garantia, conforme as condições aplicáveis à compra. Consulte as regras no checkout.</p></article>
+        <div className="safety-cards">
+          <article><LockKeyhole /><div><h3>Compra protegida</h3><p>O pagamento é realizado pela plataforma de checkout.</p></div></article>
+          <article><Heart /><div><h3>Escolha no seu ritmo</h3><p>Você acessa os arquivos digitais e escolhe o que deseja imprimir e usar.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section className="section section-tint access-steps">
+      <div className="content content-medium section-flow">
+        <SectionTitle>Depois da compra, é simples começar.</SectionTitle>
+        <div className="steps-grid">
+          <article><span>01</span><LockKeyhole /><h3>Faça a compra</h3><p>Pagamento único de R$ 27,00 pelo checkout.</p></article>
+          <article><span>02</span><ArrowDown /><h3>Receba o acesso</h3><p>As orientações para acessar o material pelo Google Drive são liberadas após a aprovação.</p></article>
+          <article><span>03</span><Printer /><h3>Escolha e comece</h3><p>Abra uma atividade, prepare o que precisa e comece a brincar.</p></article>
+        </div>
+        <CTA label="QUERO VER A OFERTA" />
+      </div>
+    </section>
+
+    <section className="section faq" id="duvidas">
+      <div className="content content-narrow section-flow">
+        <SectionTitle>Antes de comprar, tire suas dúvidas.</SectionTitle>
+        <div className="faq-list">{faqs.map(([question, answer], index) => <article className="faq-item" key={question}>
+          <button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{question}</span><ChevronDownIcon active={openFaq === index} /></button>
+          {openFaq === index && <p>{answer}</p>}
+        </article>)}</div>
+      </div>
+    </section>
+
+    <section className="closing">
+      <div className="content content-narrow closing-inner">
+        <p>UMA IDEIA PRONTA MUDA O COMEÇO DA BRINCADEIRA</p>
+        <h2>Quando o celular sair de cena, <em>você já sabe o que oferecer.</em></h2>
+        <p className="closing-lead">Tenha 30 atividades sem tela e materiais de apoio para escolher uma proposta e começar hoje.</p>
+        <CTA label="QUERO O BRINCATÓRIO POR R$ 27" />
+        <small>Pagamento único. Acesso digital após aprovação.</small>
+      </div>
+    </section>
+
+    <footer className="footer">
+      <div className="footer-inner">
+        <a className="footer-brand" href="#inicio">BRINCATÓRIO</a>
+        <p>Brincar junto é criar lembranças.</p>
+        <small>Produto digital. Acesso disponibilizado após confirmação do pagamento e liberação pela plataforma de entrega.</small>
+        <small>© {new Date().getFullYear()} BRINCATÓRIO. Todos os direitos reservados.</small>
+      </div>
+    </footer>
   </main>
+}
+
+function ChevronDownIcon({ active }: { active: boolean }) {
+  return <ChevronRight className={active ? 'faq-chevron active' : 'faq-chevron'} aria-hidden="true" />
 }
