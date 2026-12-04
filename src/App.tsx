@@ -202,7 +202,7 @@ export default function App() {
           <li><Check /><span>Use o passo a passo de cada proposta para preparar e começar.</span></li>
           <li><Check /><span>Tenha alternativas para oferecer quando seu filho pedir o celular.</span></li>
         </ul>
-        <CTA label="QUERO VER AS ATIVIDADES" href="#previas" />
+        <a className="btn hero-cta" href="#previas">QUERO VER AS ATIVIDADES<ArrowDown size={16} aria-hidden="true" /></a>
         <div className="hero-trust"><span><LockKeyhole />Compra segura</span><i /><span><Sparkles />Acesso imediato</span><i /><span><ShieldCheck />Garantia 7 dias</span></div>
         <p className="hero-amplitude">30 atividades sem tela + desafio de 7 dias + 2 bônus + guia de orientação.</p>
       </div>
