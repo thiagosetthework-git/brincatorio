@@ -338,8 +338,8 @@ main{overflow:hidden}
   .hero-book{order:0;width:100%;margin:0 auto;padding:0}
   .book-slide img{max-height:360px}
   .book-arrow{width:34px;height:34px}
-  .book-arrow-left{left:6px}
-  .book-arrow-right{right:6px}
+  .book-arrow-left{left:8.5%}
+  .book-arrow-right{right:8.5%}
   .book-arrow svg{width:18px;height:18px}
   .book-controls{gap:10px;margin-top:9px}
   .book-page-count{font-size:9px}
@@ -348,8 +348,8 @@ main{overflow:hidden}
 }
 @media(max-width:380px){
   .book-arrow{width:30px;height:30px}
-  .book-arrow-left{left:4px}
-  .book-arrow-right{right:4px}
+  .book-arrow-left{left:8.5%}
+  .book-arrow-right{right:8.5%}
 }
 @media(prefers-reduced-motion:reduce){
   .book-track{transition:none}
