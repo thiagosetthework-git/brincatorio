@@ -194,7 +194,7 @@ export default function App() {
   return <main>
     <section className="hero" id="inicio">
       <div className="content content-hero hero-flow">
-        <h1>Seu filho larga o celular <em>sem briga</em> quando você tem a resposta certa na mão.</h1>
+        <h1><span className="hero-title-line">Seu filho larga o celular</span><span className="hero-title-line"><em>sem briga</em> quando você tem</span><span className="hero-title-line">a resposta certa na mão.</span></h1>
         <p className="hero-sub">30 atividades sem tela, prontas para usar hoje. Em menos de 5 minutos você já tem uma atividade no ar e a tela fora de cena, hoje mesmo.</p>
         <BookPreview />
         <ul className="hero-bullets">
