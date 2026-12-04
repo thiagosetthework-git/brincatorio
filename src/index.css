@@ -221,7 +221,7 @@ main{overflow:hidden}
   .hero h1{font-size:clamp(20px,6.8vw,27px);line-height:1.04;letter-spacing:-.05em}
   .hero-title-line{display:block;white-space:nowrap}
   .hero-sub{max-width:520px;font-size:14px;line-height:1.38}
-  .book-slide img{max-height:310px}
+  .book-slide img{max-height:290px}
   .book-controls{margin-top:6px}
   .hero-media{width:calc(100% + 24px);margin-inline:-12px}
   .hero-sub{font-size:16px;line-height:1.5}
@@ -315,12 +315,12 @@ main{overflow:hidden}
 
 
 /* Páginas reais e navegação deslizante da hero */
-.hero-book{position:relative;width:min(760px,100%);margin:0 auto;padding:0;outline:none}
+.hero-book{position:relative;width:min(700px,100%);margin:0 auto;padding:0;outline:none}
 .hero-book:focus-visible{border-radius:8px;outline:3px solid rgba(244,123,32,.35);outline-offset:4px}
 .book-viewport{position:relative;width:100%;overflow:hidden;background:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .book-track{display:flex;width:900%;align-items:flex-start;transition:transform .42s cubic-bezier(.22,.72,.25,1);will-change:transform}
 .book-slide{flex:0 0 11.111111%;min-width:0;display:block}
-.book-slide img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;object-position:center;pointer-events:none}
+.book-slide img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:center;pointer-events:none}
 .book-arrow{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #F47B20;border-radius:50%;background:#F47B20;color:#fff;box-shadow:0 5px 15px rgba(76,53,25,.18);cursor:pointer;transform:translateY(-50%);transition:background .18s ease,opacity .18s ease,transform .18s ease}
 .book-arrow:hover:not(:disabled){background:#dc6815;border-color:#dc6815;transform:translateY(-50%) scale(1.06)}
 .book-arrow:focus-visible{outline:3px solid rgba(244,123,32,.45);outline-offset:3px}
@@ -336,7 +336,7 @@ main{overflow:hidden}
 .book-dots button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 @media(max-width:640px){
   .hero-book{order:0;width:100%;margin:0 auto;padding:0}
-  .book-slide img{max-height:360px}
+  .book-slide img{max-height:290px}
   .book-arrow{width:34px;height:34px}
   .book-arrow-left{left:8.5%}
   .book-arrow-right{right:8.5%}
