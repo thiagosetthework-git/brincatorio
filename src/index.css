@@ -338,8 +338,8 @@ main{overflow:hidden}
   .hero-book{order:0;width:100%;margin:0 auto;padding:0}
   .book-slide img{max-height:290px}
   .book-arrow{width:34px;height:34px}
-  .book-arrow-left{left:10.5%}
-  .book-arrow-right{right:10.5%}
+  .book-arrow-left{left:12.5%}
+  .book-arrow-right{right:12.5%}
   .book-arrow svg{width:18px;height:18px}
   .book-controls{gap:10px;margin-top:9px}
   .book-page-count{font-size:9px}
