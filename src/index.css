@@ -308,3 +308,53 @@ main{overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Livro interativo da hero */
+.hero-book{position:relative;width:min(900px,100%);margin:0 auto;padding:8px 58px 38px;outline:none}
+.hero-book:focus-visible{border-radius:22px;outline:3px solid rgba(244,123,32,.35);outline-offset:4px}
+.book-stage{position:relative;display:grid;place-items:center;min-height:390px;padding:24px 34px;border:1px solid #e4d4bd;border-radius:15px 22px 22px 15px;background:linear-gradient(105deg,#d8c2a2 0%,#f2e5d2 5%,#fffaf1 13%,#f8eedf 88%,#d6c09f 100%);box-shadow:0 24px 48px rgba(76,53,25,.17),inset 0 0 0 7px rgba(255,255,255,.28);isolation:isolate}
+.book-page-stack{position:absolute;inset:15px 24px 13px 39px;border-radius:4px 13px 13px 4px;background:repeating-linear-gradient(0deg,#f7f0e5 0,#f7f0e5 2px,#e8dccb 3px,#fffaf2 4px);box-shadow:7px 5px 10px rgba(70,48,24,.13);transform:translate(7px,4px);z-index:-1}
+.book-page{position:relative;display:grid;place-items:center;width:min(100%,690px);min-height:340px;max-height:520px;padding:14px 18px 14px 22px;border:1px solid #e9e0d4;border-radius:3px 12px 12px 3px;background:#fffefa;box-shadow:0 9px 24px rgba(76,53,25,.13),inset 9px 0 14px -13px rgba(70,48,24,.45);transform-origin:left center;animation:book-page-turn .38s ease both}
+.book-page[data-turn="previous"]{transform-origin:right center;animation-name:book-page-turn-back}
+.book-page img{display:block;width:100%;height:100%;max-height:490px;object-fit:contain;object-position:center}
+.book-spine{position:absolute;top:16px;bottom:16px;left:30px;width:2px;border-radius:50%;background:linear-gradient(180deg,transparent,rgba(110,79,45,.22) 12%,rgba(110,79,45,.28) 50%,rgba(110,79,45,.18) 88%,transparent);pointer-events:none}
+.book-arrow{position:absolute;top:calc(50% - 18px);z-index:4;display:grid;place-items:center;width:46px;height:46px;border:1px solid #eadcc8;border-radius:50%;background:#fff;color:#463a2b;box-shadow:0 7px 20px rgba(76,53,25,.16);cursor:pointer;transition:transform .18s ease,background .18s ease,opacity .18s ease}
+.book-arrow:hover:not(:disabled){background:#fff0d8;transform:translateY(-50%) scale(1.06)}
+.book-arrow:focus-visible{outline:3px solid rgba(244,123,32,.45);outline-offset:3px}
+.book-arrow:disabled{opacity:.32;cursor:not-allowed}
+.book-arrow-left{left:0;transform:translateY(-50%)}
+.book-arrow-right{right:0;transform:translateY(-50%)}
+.book-arrow-left:hover:not(:disabled){transform:translateY(-50%) scale(1.06)}
+.book-arrow-right:hover:not(:disabled){transform:translateY(-50%) scale(1.06)}
+.book-arrow svg{width:22px;height:22px;stroke-width:2.5}
+.book-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:15px}
+.book-page-count{color:#897b68;font-size:10px;font-weight:1000;letter-spacing:.12em}
+.book-dots{display:flex;align-items:center;gap:7px}
+.book-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#d9cbb8;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.book-dots button.active{background:var(--orange);transform:scale(1.35)}
+.book-dots button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@keyframes book-page-turn{from{opacity:.55;transform:perspective(900px) rotateY(-9deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+@keyframes book-page-turn-back{from{opacity:.55;transform:perspective(900px) rotateY(9deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+@media(max-width:640px){
+  .hero-book{order:-1;width:calc(100% + 24px);margin:0 -12px;padding:4px 34px 29px}
+  .book-stage{min-height:0;padding:13px 12px;border-radius:10px 15px 15px 10px;box-shadow:0 14px 28px rgba(76,53,25,.14),inset 0 0 0 4px rgba(255,255,255,.3)}
+  .book-page-stack{inset:9px 10px 8px 18px;transform:translate(4px,3px)}
+  .book-page{width:100%;min-height:0;max-height:360px;padding:8px 8px 8px 12px}
+  .book-page img{max-height:340px}
+  .book-spine{top:9px;bottom:9px;left:12px;width:1px}
+  .book-arrow{top:calc(50% - 12px);width:34px;height:34px}
+  .book-arrow svg{width:18px;height:18px}
+  .book-controls{gap:10px;margin-top:11px}
+  .book-page-count{font-size:9px}
+  .book-dots{gap:6px}
+  .book-dots button{width:7px;height:7px}
+}
+@media(max-width:380px){
+  .hero-book{padding-inline:29px}
+  .book-page{padding:6px 6px 6px 10px}
+  .book-arrow{width:31px;height:31px}
+}
+@media(prefers-reduced-motion:reduce){
+  .book-page,.book-page[data-turn="previous"]{animation:none}
+}
