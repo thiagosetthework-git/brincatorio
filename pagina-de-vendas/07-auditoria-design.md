@@ -18,13 +18,15 @@
 | Responsividade | CSS implementado | Breakpoints desktop, tablet e mobile |
 | Foco e texto alternativo | Implementados | Revisão manual ainda necessária |
 
-## Pendências de validação em navegador
+## Validação de build e pendências visuais
 
-- Executar `npm run build` na branch.
-- Abrir preview de produção em desktop, tablet e dois tamanhos de celular.
+- **Build/deploy de preview:** concluído com status `Ready` no Vercel para a branch `paginapro-v1-redesign`.
+- **Preview:** https://brincatorio-git-paginapro-v1-redesign-thiago-setthe-work.vercel.app
+- **Inspeção visual automatizada:** não concluída; a leitura automatizada do preview retornou `login_required` (proteção do deployment). É necessária inspeção manual pelo responsável no navegador autenticado.
+- Abrir preview em desktop, tablet e dois tamanhos de celular.
 - Verificar console, recursos 404 e caminhos de todas as imagens.
 - Validar carrosséis com mouse, toque e teclado.
 - Medir Lighthouse (Performance, Acessibilidade, Boas Práticas e SEO), LCP e CLS.
 - Confirmar que os três depoimentos podem ser republicados e que as condições da garantia correspondem ao checkout atual.
 
-**Status:** revisão de código e arquitetura registrada; auditoria de runtime/build ainda depende de executar a branch no ambiente de preview. Não declarar a publicação como concluída até essa validação.
+**Status:** build de produção da branch validado pelo Vercel; auditoria visual, Lighthouse e autorização documental dos depoimentos ainda pendentes. A publicação em `main` permanece separada e não foi realizada.
