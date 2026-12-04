@@ -136,6 +136,7 @@ const bookPages = Array.from({ length: 9 }, (_, index) => `/C${index + 1}.png`)
 
 function BookPreview() {
   const [page, setPage] = useState(0)
+  const swipeStart = useRef<number | null>(null)
 
   const goToPage = (nextPage: number) => {
     if (nextPage < 0 || nextPage >= bookPages.length) return
@@ -152,17 +153,29 @@ function BookPreview() {
     }
   }
 
-  return <div className="hero-book" role="region" aria-label="Prévia das nove páginas do BRINCATÓRIO" tabIndex={0} onKeyDown={handleKeyDown}>
-    <div className="book-viewport">
-      <div className="book-track" style={{ transform: `translateX(-${page * (100 / bookPages.length)}%)` }}>
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    swipeStart.current = event.clientX
+  }
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (swipeStart.current === null) return
+    const distance = event.clientX - swipeStart.current
+    swipeStart.current = null
+    if (Math.abs(distance) < 45) return
+    goToPage(page + (distance < 0 ? 1 : -1))
+  }
+
+  return <div className="hero-book" role="region" aria-label="Livro com nove páginas do BRINCATÓRIO. Use as setas ou deslize para folhear." tabIndex={0} onKeyDown={handleKeyDown}>
+    <div className="book-viewport" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => { swipeStart.current = null }}>
+      <div className="book-track" style={{ transform: `translate3d(-${page * (100 / bookPages.length)}%, 0, 0)` }}>
         {bookPages.map((src, index) => <div className="book-slide" key={src}>
-          <img src={src} alt={`Página ${index + 1} de 9 do BRINCATÓRIO`} fetchPriority={index === 0 ? 'high' : undefined} />
+          <img src={src} alt={`Página ${index + 1} de 9 do BRINCATÓRIO`} draggable={false} fetchPriority={index === 0 ? 'high' : undefined} />
         </div>)}
       </div>
-      <button className="book-arrow book-arrow-left" type="button" aria-label="Ver página anterior" onClick={() => goToPage(page - 1)} disabled={page === 0}>
+      <button className="book-arrow book-arrow-left" type="button" aria-label="Folhear para a página anterior" onClick={() => goToPage(page - 1)} disabled={page === 0}>
         <ChevronLeft aria-hidden="true" />
       </button>
-      <button className="book-arrow book-arrow-right" type="button" aria-label="Ver próxima página" onClick={() => goToPage(page + 1)} disabled={page === bookPages.length - 1}>
+      <button className="book-arrow book-arrow-right" type="button" aria-label="Folhear para a próxima página" onClick={() => goToPage(page + 1)} disabled={page === bookPages.length - 1}>
         <ChevronRight aria-hidden="true" />
       </button>
     </div>
