@@ -289,6 +289,17 @@ export default function App() {
       </div>
     </section>
 
+    <section className="section testimonials">
+      <div className="content content-wide section-flow">
+        <SectionTitle lead="Mensagens reais compartilhadas por clientes do BRINCATÓRIO.">Experiências de quem já recebeu o material.</SectionTitle>
+        <ScrollRail label="Depoimentos reais de clientes" className="testimonial-rail" auto interval={3400}>
+          <figure className="testimonial-card"><img src="/conversa-3.png" alt="Captura de depoimento enviada por cliente" loading="lazy" /></figure>
+          <figure className="testimonial-card"><img src="/direct-2.png" alt="Captura de mensagem enviada por cliente" loading="lazy" /></figure>
+          <figure className="testimonial-card"><img src="/conversa-1.png" alt="Captura de relato enviado por cliente" loading="lazy" /></figure>
+        </ScrollRail>
+      </div>
+    </section>
+
     <section className="section offer" id="oferta">
       <div className="content content-narrow section-flow">
         <SectionTitle lead="Um único pagamento para acessar o kit digital completo.">Tudo o que será liberado para você hoje.</SectionTitle>
@@ -310,17 +321,6 @@ export default function App() {
           <div className="payment-trust"><span><LockKeyhole />Compra segura</span><span><ShieldCheck />Garantia de 7 dias</span><span><ArrowDown />Acesso após aprovação</span></div>
         </article>
         <p className="offer-close">Acesso digital pelo Google Drive após a confirmação do pagamento e liberação.</p>
-      </div>
-    </section>
-
-    <section className="section testimonials">
-      <div className="content content-wide section-flow">
-        <SectionTitle lead="Mensagens reais compartilhadas por clientes do BRINCATÓRIO.">Experiências de quem já recebeu o material.</SectionTitle>
-        <ScrollRail label="Depoimentos reais de clientes" className="testimonial-rail" auto interval={3400}>
-          <figure className="testimonial-card"><img src="/conversa-3.png" alt="Captura de depoimento enviada por cliente" loading="lazy" /></figure>
-          <figure className="testimonial-card"><img src="/direct-2.png" alt="Captura de mensagem enviada por cliente" loading="lazy" /></figure>
-          <figure className="testimonial-card"><img src="/conversa-1.png" alt="Captura de relato enviado por cliente" loading="lazy" /></figure>
-        </ScrollRail>
       </div>
     </section>
 
