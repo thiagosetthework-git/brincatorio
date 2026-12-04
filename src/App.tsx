@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import {
   ArrowDown, ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight,
   Heart, Lightbulb, LockKeyhole, Printer, ShieldCheck, Sparkles
@@ -153,11 +153,11 @@ function BookPreview() {
     }
   }
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     swipeStart.current = event.clientX
   }
 
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     if (swipeStart.current === null) return
     const distance = event.clientX - swipeStart.current
     swipeStart.current = null
