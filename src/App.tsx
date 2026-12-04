@@ -132,7 +132,7 @@ function ProductStack({ compact = false }: { compact?: boolean }) {
 }
 
 
-const bookPages = Array.from({ length: 9 }, (_, index) => `/C${index + 1}.png`)
+const bookPages = ['/C9.png', ...Array.from({ length: 8 }, (_, index) => `/C${index + 1}.png`)]
 
 function BookPreview() {
   const [page, setPage] = useState(0)
