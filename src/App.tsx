@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import {
   ArrowDown, ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight,
   Heart, Lightbulb, LockKeyhole, Printer, ShieldCheck, Sparkles
@@ -144,7 +144,7 @@ function BookPreview() {
     setPage(nextPage)
   }
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault()
       goToPage(page + 1)
