@@ -325,8 +325,8 @@ main{overflow:hidden}
 .book-arrow:hover:not(:disabled){background:#dc6815;border-color:#dc6815;transform:translateY(-50%) scale(1.06)}
 .book-arrow:focus-visible{outline:3px solid rgba(244,123,32,.45);outline-offset:3px}
 .book-arrow:disabled{opacity:.28;cursor:not-allowed}
-.book-arrow-left{left:25%}
-.book-arrow-right{right:25%}
+.book-arrow-left{left:12px}
+.book-arrow-right{right:12px}
 .book-arrow svg{width:21px;height:21px;stroke-width:2.5}
 .book-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
 .book-page-count{color:#897b68;font-size:10px;font-weight:1000;letter-spacing:.12em}
@@ -338,8 +338,8 @@ main{overflow:hidden}
   .hero-book{order:0;width:100%;margin:0 auto;padding:0}
   .book-slide img{max-height:360px}
   .book-arrow{width:34px;height:34px}
-  .book-arrow-left{left:21%}
-  .book-arrow-right{right:21%}
+  .book-arrow-left{left:6px}
+  .book-arrow-right{right:6px}
   .book-arrow svg{width:18px;height:18px}
   .book-controls{gap:10px;margin-top:9px}
   .book-page-count{font-size:9px}
@@ -348,8 +348,8 @@ main{overflow:hidden}
 }
 @media(max-width:380px){
   .book-arrow{width:30px;height:30px}
-  .book-arrow-left{left:18%}
-  .book-arrow-right{right:18%}
+  .book-arrow-left{left:4px}
+  .book-arrow-right{right:4px}
 }
 @media(prefers-reduced-motion:reduce){
   .book-track{transition:none}
