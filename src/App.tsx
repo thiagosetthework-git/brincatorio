@@ -114,12 +114,12 @@ function ScrollRail({ children, label, className = '', auto = false, interval = 
   const resume = () => { paused.current = false }
 
   return <div className={'rail-stage ' + className}>
-    <button className="rail-arrow rail-arrow-left" type="button" aria-label={'Ver itens anteriores: ' + label} onClick={() => { if (ref.current) ref.current.scrollBy({ left: -ref.current.clientWidth * .8, behavior: 'smooth' }); pause() }}><ChevronLeft /></button>
+    <button className="rail-arrow rail-arrow-left" type="button" aria-label={'Ver itens anteriores: ' + label} onClick={() => { if (ref.current) ref.current.scrollBy({ left: -ref.current.clientWidth * .8, behavior: 'smooth' }); }}><ChevronLeft /></button>
     <div className={'rail' + (auto ? ' rail-loop' : '')} ref={ref} tabIndex={0} role="group" aria-label={label}
       onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume} onPointerDown={pause} onPointerUp={resume}>
       {rendered}
     </div>
-    <button className="rail-arrow rail-arrow-right" type="button" aria-label={'Ver próximos itens: ' + label} onClick={() => { if (ref.current) ref.current.scrollBy({ left: ref.current.clientWidth * .8, behavior: 'smooth' }); pause() }}><ChevronRight /></button>
+    <button className="rail-arrow rail-arrow-right" type="button" aria-label={'Ver próximos itens: ' + label} onClick={() => { if (ref.current) ref.current.scrollBy({ left: ref.current.clientWidth * .8, behavior: 'smooth' }); }}><ChevronRight /></button>
   </div>
 }
 
