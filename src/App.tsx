@@ -91,7 +91,7 @@ function ScrollRail({ children, label, className = '', auto = false, interval = 
   const paused = useRef(false)
   const items = Children.toArray(children)
   const rendered = auto
-    ? [...items, ...items.map((child, index) => isValidElement(child) ? cloneElement(child, { key: 'loop-' + index, 'aria-hidden': true } as Record<string, unknown>) : child)]
+    ? [...items, ...items.map((child, index) => isValidElement(child) ? cloneElement(child, { key: 'loop-' + index, 'aria-hidden': true } as any) : child)]
     : items
 
   useEffect(() => {
