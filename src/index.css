@@ -359,3 +359,11 @@ main{overflow:hidden}
 /* CTA principal da primeira dobra */
 .hero-cta{max-width:380px;min-height:54px;padding:13px 20px;gap:10px;font-size:14px}
 @media(max-width:640px){.hero-cta{max-width:340px;min-height:48px;padding:11px 16px;font-size:13px;gap:8px}}
+
+
+/* Valor percebido e destaque de gratuidade dos bônus */
+.bonus-value{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}
+.bonus-value span{color:var(--muted);font-size:12px;font-weight:800}
+.bonus-value s{color:#8e8173;text-decoration-thickness:2px}
+.bonus-value strong{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;background:#e4f4dc;color:#286b2e;font-size:11px;font-weight:1000;letter-spacing:.04em;box-shadow:0 3px 0 rgba(40,107,46,.12)}
+@media(max-width:640px){.bonus-value{gap:6px;margin-top:10px}.bonus-value span{font-size:11px}.bonus-value strong{padding:6px 9px;font-size:10px}}
