@@ -16,10 +16,10 @@ const materials = [
 ]
 
 const bonuses = [
-  { number: 'BÔNUS 01', title: 'Jardim num Copo', text: 'Uma proposta para observar, montar e acompanhar uma pequena experiência de cultivo em casa.', image: '/jardim-num-copo.jpg' },
-  { number: 'BÔNUS 02', title: 'Show de Talentos da Família', text: 'Uma atividade para transformar a casa em palco e criar um momento divertido em família.', image: '/show-talentos.jpg' },
-  { number: 'BÔNUS 03', title: '10 Frases para Convencer Seu Filho a Largar a Tela', text: 'Frases práticas para ajudar você a conversar com seu filho e fazer a transição para momentos longe das telas.', image: '/10frase-que-funcionam.jpeg' },
-  { number: 'BÔNUS 04', title: 'Desafio dos 7 Dias Sem Tela', text: 'Um desafio de sete dias com propostas para criar novas oportunidades de brincadeira e reduzir o tempo de tela.', image: '/desafio-7dias-semtela.jpeg' },
+  { number: 'BÔNUS 01', title: 'Jardim num Copo', text: 'Uma proposta para observar, montar e acompanhar uma pequena experiência de cultivo em casa.', image: '/jardim-num-copo.jpg', value: 'R$ 19,90' },
+  { number: 'BÔNUS 02', title: 'Show de Talentos da Família', text: 'Uma atividade para transformar a casa em palco e criar um momento divertido em família.', image: '/show-talentos.jpg', value: 'R$ 19,90' },
+  { number: 'BÔNUS 03', title: '10 Frases para Convencer Seu Filho a Largar a Tela', text: 'Frases práticas para ajudar você a conversar com seu filho e fazer a transição para momentos longe das telas.', image: '/10frase-que-funcionam.jpeg', value: 'R$ 17,90' },
+  { number: 'BÔNUS 04', title: 'Desafio dos 7 Dias Sem Tela', text: 'Um desafio de sete dias com propostas para criar novas oportunidades de brincadeira e reduzir o tempo de tela.', image: '/desafio-7dias-semtela.jpeg', value: 'R$ 27,90' },
 ]
 
 const pains = [
@@ -284,7 +284,7 @@ export default function App() {
         <header className="bonus-intro"><p>ALÉM DO KIT PRINCIPAL</p><h2>Você também recebe quatro bônus.</h2></header>
         <div className="bonus-grid">{bonuses.map((bonus) => <article className="bonus-card" key={bonus.title}>
           <img src={bonus.image} alt={'Capa real do bônus ' + bonus.title} loading="lazy" />
-          <div><p className="bonus-num">{bonus.number}</p><h3>{bonus.title}</h3><p>{bonus.text}</p></div>
+          <div><p className="bonus-num">{bonus.number}</p><h3>{bonus.title}</h3><p>{bonus.text}</p><div className="bonus-value"><span>Valor: <s>{bonus.value}</s></span><strong>GRÁTIS HOJE!</strong></div></div>
         </article>)}</div>
       </div>
     </section>
