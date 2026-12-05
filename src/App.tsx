@@ -303,10 +303,6 @@ export default function App() {
     <section className="section offer" id="oferta">
       <div className="content content-narrow section-flow">
         <SectionTitle lead="Um único pagamento para acessar o kit digital completo.">Tudo o que será liberado para você hoje.</SectionTitle>
-        <div className="value-stack">
-          <p>O QUE ESTÁ INCLUÍDO</p>
-          <ul>{included.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
-        </div>
         <article className="plan-card" id="comprar">
           <p className="plan-badge">30 ATIVIDADES + 4 BÔNUS</p>
           <p className="plan-kicker">KIT DIGITAL COMPLETO</p>
