@@ -59,12 +59,12 @@ const benefits = [
 ]
 
 const included = [
-  { title: 'Kit Principal — 30 atividades sem tela', detail: 'Com passo a passo e materiais para diferentes momentos e idades', value: 'R$ 67' },
-  { title: 'Guia Comece Aqui', detail: 'Para você não ficar perdida na primeira vez', value: 'R$ 17' },
-  { title: 'Desafio dos 7 Dias Sem Tela Depois do Jantar', detail: 'Roteiro pronto para criar uma rotina', value: 'R$ 27' },
-  { title: '10 Frases para Convencer Seu Filho a Largar a Tela', detail: 'Para não precisar improvisar a conversa', value: 'R$ 17' },
-  { title: 'Bônus: Jardim num Copo', detail: 'Atividade criativa para fazer junto', value: 'R$ 19' },
-  { title: 'Bônus: Show de Talentos da Família', detail: 'Para um momento especial sem tela', value: 'R$ 19' },
+  'Kit principal: 30 atividades completas com passo a passo',
+  'Desafio dos 7 Dias Sem Tela depois do jantar',
+  '10 Frases para Convencer Seu Filho a Largar a Tela',
+  'Bônus 01: Jardim num Copo',
+  'Bônus 02: Show de Talentos da Família',
+  'Guia Comece Aqui: orientações para começar',
 ]
 
 const faqs = [
@@ -302,25 +302,23 @@ export default function App() {
 
     <section className="section offer" id="oferta">
       <div className="content content-narrow section-flow">
-        <SectionTitle> TUDO O QUE SERÁ LIBERADO PARA VOCÊ HOJE </SectionTitle>
-        <article className="plan-card offer-summary" id="comprar">
-          <ul className="value-list">{included.map((item) => <li key={item.title}>
-            <Check aria-hidden="true" />
-            <div className="value-description"><strong>{item.title}</strong><span>— {item.detail}</span></div>
-            <b className="item-value">{item.value}</b>
-          </li>)}</ul>
-          <div className="value-total"><span>Valor total:</span><strong>R$ 166</strong></div>
-          <div className="offer-price">
-            <p>BRINCATÓRIO</p>
-            <s>R$ 166</s>
-            <strong>R$ 27,00</strong>
-            <span>(acesso digital imediato)</span>
-          </div>
+        <SectionTitle lead="Um único pagamento para acessar o kit digital completo.">Tudo o que será liberado para você hoje.</SectionTitle>
+        <div className="value-stack">
+          <p>O QUE ESTÁ INCLUÍDO</p>
+          <ul>{included.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
+        </div>
+        <article className="plan-card" id="comprar">
+          <p className="plan-badge">30 ATIVIDADES + 4 BÔNUS</p>
+          <p className="plan-kicker">KIT DIGITAL COMPLETO</p>
+          <h3>BRINCATÓRIO</h3>
+          <div className="plan-mockup"><ProductStack compact /></div>
+          <ul className="plan-includes">{included.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
+          <div className="price"><small>Pagamento único</small><strong>R$ 27,00</strong><span>Sem mensalidade.</span></div>
           <a className="btn" href={checkoutUrl} target="_blank" rel="noreferrer"
             onClick={() => { (window as Window & { fbq?: (...args: unknown[]) => void }).fbq?.('track', 'InitiateCheckout', { content_name: 'BRINCATÓRIO', content_ids: ['brincatorio-kit'], content_type: 'product', value: 27.00, currency: 'BRL' }) }}>
-            QUERO O BRINCATÓRIO AGORA — R$ 27 <ArrowRight size={18} aria-hidden="true" />
+            QUERO O BRINCATÓRIO AGORA <ArrowRight size={18} aria-hidden="true" />
           </a>
-          <div className="payment-trust"><span><LockKeyhole />Compra segura</span><span><ShieldCheck />Garantia de 7 dias</span><span><ArrowDown />Acesso imediato após aprovação</span></div>
+          <div className="payment-trust"><span><LockKeyhole />Compra segura</span><span><ShieldCheck />Garantia de 7 dias</span><span><ArrowDown />Acesso após aprovação</span></div>
         </article>
         <p className="offer-close">Acesso digital pelo Google Drive após a confirmação do pagamento e liberação.</p>
       </div>
